@@ -21,7 +21,7 @@ export const ProjectsPage = () => {
       .catch((projectError) => {
         setError(
           projectError.response?.data?.message ??
-            'Projeler şu anda yüklenemedi. Lütfen kısa süre sonra tekrar deneyin.',
+          'Projeler şu anda yüklenemedi. Lütfen kısa süre sonra tekrar deneyin.',
         );
         setIsLoading(false);
       });
@@ -36,7 +36,6 @@ export const ProjectsPage = () => {
       <DashboardHeader
         eyebrow="Proje görünümü"
         title="Aktif projeler ve bütçe sinyalleri"
-        description="Kart tabanlı yerleşim; tablet ve masaüstünde çoklu sütun, mobilde tek sütun davranışı gösterir."
       />
       {error ? (
         <SectionCard title="Bağlantı hatası">

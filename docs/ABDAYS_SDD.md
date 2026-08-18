@@ -17,7 +17,8 @@ Sistem aşağıdaki işlevleri uçtan uca sağlar:
 - Bütçe bakiyesinin backend tarafında doğrulanması
 - `approval_rules` tablosundan okunan dinamik onay zinciri
 - Onay, red ve revizyon süreçleri
-- Bildirim merkezi ve okundu bilgisi
+- Bildirim merkezi, okundu bilgisi ve dinamik gösterim stratejileri
+- Sistem genelinde kullanıcı, proje ve kural yönetimi (Sistem Yöneticisi)
 - Veritabanından gelen katalog, öncelik ve satın alma yöntemi listeleri
 
 ### 1.3 Tanımlar
@@ -160,7 +161,11 @@ ABDAYS
 | `RequestHistoryTable` | Araştırmacının tüm taleplerini ve düzenlenebilir kayıtları listeler |
 | `ApprovalQueueTable` | Onaycıya bekleyen kayıtları ve karar alanını sunar |
 | `BudgetStatusChart` | Bütçe kalemlerinin tahsis/harcama/kalan verilerini görselleştirir |
-| `RequestStatusChart` | Talep durum dağılımını gösterir |
+| `AdminDashboardPage` | Sistem genelindeki istatistikleri ve yönetim kısayollarını sunar |
+| `AdminUsersPage` | Kullanıcı hesaplarını ve rollerini yönetir |
+| `AdminProjectsPage` | Proje atamalarını ve bütçelerini yönetir |
+| `AdminApprovalRulesPage` | Tutara dayalı onay kurallarını dinamik olarak yapılandırır |
+| `ReportsPage` | Tüm roller için özet raporlar üretir |
 
 ### 4.4 Backend Modül Sorumlulukları
 
@@ -321,16 +326,17 @@ Temel aksiyon:
 
 ### 5.6 Navigation Matrix
 
-| Rota | Araştırmacı | Mali İşler Uzmanı | Dekan |
-| --- | --- | --- | --- |
-| `/login` | Evet | Evet | Evet |
-| `/register` | Evet | Hayır | Hayır |
-| `/dashboard` | Evet | Evet | Evet |
-| `/projects` | Evet | Hayır | Hayır |
-| `/requests/new` | Evet | Hayır | Hayır |
-| `/requests` | Evet | Hayır | Hayır |
-| `/approvals` | Hayır | Evet | Evet |
-| `/reports` | Evet | Evet | Evet |
+| Rota | Araştırmacı | Mali İşler Uzmanı | Dekan | Sistem Yöneticisi |
+| --- | --- | --- | --- | --- |
+| `/login` | Evet | Evet | Evet | Evet |
+| `/register` | Evet | Hayır | Hayır | Hayır |
+| `/dashboard` | Evet | Evet | Evet | Evet |
+| `/projects` | Evet | Hayır | Hayır | Hayır |
+| `/requests/new` | Evet | Hayır | Hayır | Hayır |
+| `/requests` | Evet | Hayır | Hayır | Hayır |
+| `/approvals` | Hayır | Evet | Evet | Hayır |
+| `/reports` | Evet | Evet | Evet | Evet |
+| `/admin/*` | Hayır | Hayır | Hayır | Evet |
 
 ## 6. Dinamik Akışlar
 
@@ -668,6 +674,7 @@ WCAG 2.1 uyumu için:
 
 ### 9.1 İlk Kurulum Hesapları
 
+- Sistem Yöneticisi: `admin@abdays.edu.tr`
 - Araştırmacı: `arastirmaci@abdays.edu.tr`
 - Mali İşler Uzmanı: `uzman@abdays.edu.tr`
 - Dekan: `dekan@abdays.edu.tr`
@@ -721,3 +728,73 @@ npm run dev
 - Taslağın onaya gönderilmesi
 - Mali İşler kuyruğunda yeni kaydın görünmesi
 - `npm run build` ile başarılı derleme
+
+## 11. Yazılım Mühendisliği Prensipleri ve Uygulamaları
+
+### 11.1 Clean Code Prensipleri
+
+Yazılımın okunabilir, sürdürülebilir ve geliştirilebilir olması için projede aşağıdaki Clean Code prensipleri titizlikle uygulanmıştır:
+
+- **Anlamlı İsimlendirme:** Değişken, fonksiyon ve dosya isimleri amaçlarını net bir şekilde ifade eder. Örneğin, `requestService.js` içindeki `applyApprovalAction` fonksiyonu, bir talebin onay/red/revizyon aksiyonlarını işlediğini açıkça belirtir.
+- **Single Responsibility (Tek Sorumluluk):** Her bileşen ve fonksiyon tek bir işe odaklanır. React tarafındaki `StatusBadge` sadece durum gösterimi yaparken, `AuthMiddleware` sadece yetkilendirme kontrolü yapar.
+- **DRY (Don't Repeat Yourself):** Kod tekrarından kaçınılmıştır. Veritabanı yardımcı fonksiyonları, tablo şemaları ve ortak UI bileşenleri merkezi modüllerde tanımlanarak her yerden erişilebilir kılınmıştır.
+- **KISS (Keep It Simple, Stupid):** Onay akışı gibi karmaşık olabilecek mantıklar, veritabanı kuralları ve basit if-else yapılarıyla yönetilerek gereksiz karmaşıklıktan kaçınılmıştır.
+
+### 11.2 Sistem Mimarileri
+
+#### 11.2.1 Mimari Dezavantaj Analizi
+
+1.  **Mikroservis Mimari:** Servisler arası iletişim gecikmeleri (network latency), dağıtık veri yönetimi zorlukları, karmaşık CI/CD süreçleri ve yüksek operasyonel maliyet en büyük dezavantajlarıdır.
+2.  **Monolitik Mimari:** Uygulamanın bir kısmındaki hatanın tüm sistemi çökertme riski, büyük projelerde derleme sürelerinin uzaması ve teknolojik bağımlılıkların tüm sistemi kısıtlaması temel eksileridir.
+3.  **Katmanlı Mimari:** Katmanlar arası gereksiz veri geçişleri (boilerplate code), performans kayıpları ve katmanlar arasındaki sınırların zamanla belirsizleşme riski dezavantaj oluşturabilir.
+
+#### 11.2.2 Proje Seçimi ve Nedeni
+
+ABDAYS projesinde **Katmanlı Monolitik Mimari** tercih edilmiştir.
+- **Neden:** Projenin akademik ölçeği ve veri tutarlılığının (özellikle bütçe denetimi) kritik olması, tüm işlemlerin tek bir veritabanı (SQLite) üzerinden ACID prensiplerine uygun yönetilmesini gerektirmiştir. Ayrıca, tek komutla kurulum ve düşük kaynak tüketimi için monolitik yapı en verimli çözümdür.
+
+### 11.3 UI (Kullanıcı Arayüzü) Mimarileri
+
+#### 11.3.1 Kavramsal Açıklamalar
+
+1.  **MVC (Model-View-Controller):** Veri, arayüz ve mantığın net bir şekilde ayrılmasıdır. Controller, Model ve View arasındaki trafiği yönetir.
+2.  **MVP (Model-View-Presenter):** View tamamen pasiftir; Presenter, View'dan gelen olayları alıp Model'i günceller ve View'a ne göstereceğini söyler.
+3.  **MVVM (Model-View-ViewModel):** View ve ViewModel arasında çift yönlü veri bağlama (data-binding) esastır. UI güncellemeleri otomatikleşir.
+4.  **Component-Based Architecture:** Modern web geliştirmede esastır. Arayüzün, kendi durumunu (state) yöneten, bağımsız ve yeniden kullanılabilir parçalara bölünmesidir.
+
+#### 11.3.2 Proje Uygulaması
+
+ABDAYS'te **Component-Based Architecture (Bileşen Tabanlı Mimari)** kullanılmıştır.
+- **Uygulama:** React bileşenleri (`ProjectCard`, `SectionCard`, `DashboardHeader`) bağımsız yapılar olarak tasarlanmıştır. Bu sayede bir bileşendeki değişiklik uygulamanın diğer kısımlarını bozmadan kolayca test edilebilir ve yeniden kullanılabilir hale getirilmiştir.
+
+### 11.4 Tasarım Desenleri (Design Patterns)
+
+#### 11.4.1 Önem ve Kavram
+
+Tasarım desenleri, yazılım geliştirmede sık karşılaşılan sorunlara getirilen standart ve optimize edilmiş çözümlerdir. Kodun yeniden kullanılabilirliğini artırır, teknik borcu azaltır ve ekip içi iletişimi (ortak dil kullanımı) kolaylaştırır.
+
+#### 11.4.2 Kategori ve Örnekler
+
+- **Creational (Oluşturucu):** Nesne oluşturma sürecini soyutlayarak esneklik sağlar.
+  - **Örnek: Singleton Pattern.**
+  - **Uygulama:** `server/database.js` içindeki SQLite bağlantısı (`db`), uygulama genelinde tek bir örnek (instance) olarak ihraç edilir. Bu, aynı veritabanı dosyasına birden çok bağlantı açılmasını ve kaynak israfını önler.
+- **Structural (Yapısal):** Nesnelerin ve sınıfların bir araya gelerek daha büyük yapıları nasıl oluşturacağını belirler.
+  - **Örnek: Provider Pattern (Adapter/Proxy varyantı).**
+  - **Uygulama:** `src/hooks/useAuth.jsx` içinde tanımlanan `AuthProvider`, kullanıcı yetkilendirme bilgisini tüm bileşen ağacına yapısal bir şekilde dağıtarak veri iletimini düzenler.
+- **Behavioral (Davranışsal):** Nesneler arası iletişim ve algoritma sorumluluklarını düzenler.
+  - **Örnek: Strategy Pattern.**
+  - **Uygulama:** Onay süreci, talebin tutarına göre `approval_rules` tablosundan farklı "stratejiler" (onay adımları) seçerek çalışır. Kod, tutarın ne olduğunu bilmek yerine kurallar tablosundan gelen stratejiyi uygular.
+  - **Örnek: Notification Rendering Strategy.**
+  - **Uygulama:** `src/utils/notificationStrategies.jsx` içinde tanımlanan strateji yapısı, bildirim türüne (`info`, `success`, `warning`, `danger`) göre ikon ve renk paleti seçimi yapar. Bu sayede yeni bildirim türleri eklendiğinde UI bileşenlerini (`NotificationsPopover`) değiştirmek gerekmez.
+
+### 11.5 Test Aşaması
+
+#### 11.5.1 Test Teknikleri
+
+- **Statik Test:** Kod çalıştırılmadan yapılan analizdir. Kod yazım hataları, stil uyumsuzlukları ve potansiyel mantık hataları bu aşamada yakalanır. Örn: ESLint, Prettier, Statik Tip Kontrolü (TypeScript).
+- **Dinamik Test:** Kodun çalışma zamanında (runtime) fonksiyonel olarak test edilmesidir. Birimin (Unit), entegrasyonun (Integration) ve uçtan uca (E2E) akışların doğrulanmasını kapsar.
+
+#### 11.5.2 Proje Uygulaması
+
+- **Statik Test:** Projede `ESLint` kullanılarak kod yazım standartları denetlenmiş; `Prettier` ile kod formatı otomatikleştirilmiştir. Bu, kodun her geliştirici için aynı okunabilirlikte kalmasını sağlar.
+- **Dinamik Test:** `npm start` sonrası manuel test senaryoları ile doğrulama yapılmıştır. Örneğin, "10.000 TL üzeri bir talep oluşturulduğunda sırasıyla Mali İşler ve Dekan rollerine bildirim gidiyor mu?" senaryosu, sistemin iş kurallarının çalışma zamanındaki doğruluğunu kanıtlar.

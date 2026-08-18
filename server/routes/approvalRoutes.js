@@ -4,13 +4,11 @@ import { applyApprovalAction, listApprovalQueueForUser } from '../services/reque
 
 export const approvalRouter = Router();
 
-approvalRouter.use(authenticate, authorize('finance_specialist', 'dean'));
-
-approvalRouter.get('/approvals/queue', (req, res) => {
+approvalRouter.get('/approvals/queue', authenticate, authorize('finance_specialist', 'dean'), (req, res) => {
   res.json({ items: listApprovalQueueForUser(req.user) });
 });
 
-approvalRouter.post('/approvals/:requestId/actions', (req, res, next) => {
+approvalRouter.post('/approvals/:requestId/actions', authenticate, authorize('finance_specialist', 'dean'), (req, res, next) => {
   try {
     const { action, comment } = req.body;
     res.json(applyApprovalAction(req.user, req.params.requestId, action, comment));

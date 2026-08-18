@@ -35,23 +35,12 @@ export const LoginPage = () => {
   return (
     <div className="min-h-screen bg-page-radial px-4 py-6">
       <div className="mx-auto grid min-h-[calc(100vh-3rem)] max-w-6xl overflow-hidden rounded-[36px] border border-white/60 bg-white/70 shadow-soft backdrop-blur xl:grid-cols-[1.1fr_0.9fr]">
-        <div className="hidden bg-gradient-to-br from-ink to-tide p-10 text-white xl:flex xl:flex-col xl:justify-between">
+        <div className="hidden bg-gradient-to-br from-ink to-tide p-10 text-white xl:flex xl:flex-col xl:justify-center">
           <div>
-            <p className="text-xs uppercase tracking-[0.32em] text-white/70">ABDAYS</p>
-            <h1 className="mt-4 font-display text-5xl font-semibold leading-tight">
-              Akademik bütçeyi şeffaf, süreçleri izlenebilir yönetin.
+            <p className="text-xs uppercase tracking-[0.32em] text-white/50">ABDAYS</p>
+            <h1 className="mt-4 font-display text-4xl font-light leading-tight text-white/90">
+              Akademik bütçe ve süreç <br /> yönetim platformu
             </h1>
-          </div>
-          <div className="grid gap-4">
-            {[
-              'Taleplerinizi ve bütçe hareketlerini tek yerden yönetin',
-              'Onay sürecindeki adımları açık ve izlenebilir biçimde takip edin',
-              'Masaüstü ve mobil cihazlarda rahat kullanım sağlayın',
-            ].map((item) => (
-              <div key={item} className="rounded-[24px] border border-white/15 bg-white/10 p-5">
-                <p className="leading-7">{item}</p>
-              </div>
-            ))}
           </div>
         </div>
 
@@ -128,10 +117,7 @@ export const LoginPage = () => {
               {isLoading ? 'Giriş yapılıyor...' : 'Giriş yap'}
             </button>
 
-            <div className="mt-6 rounded-2xl bg-mist p-4 text-sm text-slate">
-              Araştırmacı hesabı oluşturmak için kayıt ekranını kullanabilirsiniz. Kurumsal onay
-              rolleri ilk kurulum hesapları olarak sağlanır.
-            </div>
+
 
             <p className="mt-5 text-center text-sm text-slate">
               Hesabınız yok mu?{' '}

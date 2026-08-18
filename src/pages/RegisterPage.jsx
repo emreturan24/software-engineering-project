@@ -60,8 +60,8 @@ export const RegisterPage = () => {
     } catch (registerError) {
       setError(
         registerError.response?.data?.message ??
-          registerError.message ??
-          'Kayıt işlemi tamamlanamadı.',
+        registerError.message ??
+        'Kayıt işlemi tamamlanamadı.',
       );
     } finally {
       // loading state is provided by AuthContext
@@ -71,23 +71,12 @@ export const RegisterPage = () => {
   return (
     <div className="min-h-screen bg-page-radial px-4 py-6">
       <div className="mx-auto grid min-h-[calc(100vh-3rem)] max-w-6xl overflow-hidden rounded-[36px] border border-white/60 bg-white/70 shadow-soft backdrop-blur xl:grid-cols-[1.1fr_0.9fr]">
-        <div className="hidden bg-gradient-to-br from-ink to-tide p-10 text-white xl:flex xl:flex-col xl:justify-between">
+        <div className="hidden bg-gradient-to-br from-ink to-tide p-10 text-white xl:flex xl:flex-col xl:justify-center">
           <div>
-            <p className="text-xs uppercase tracking-[0.32em] text-white/70">ABDAYS</p>
-            <h1 className="mt-4 font-display text-5xl font-semibold leading-tight">
-              Araştırmacı hesabınızı oluşturup süreci doğrudan başlatın.
+            <p className="text-xs uppercase tracking-[0.32em] text-white/50">ABDAYS</p>
+            <h1 className="mt-4 font-display text-4xl font-light leading-tight text-white/90">
+              Akademik bütçe ve süreç <br /> yönetim platformu
             </h1>
-          </div>
-          <div className="grid gap-4">
-            {[
-              'Kayıt sonrası araştırmacı oturumu otomatik açılır',
-              'Yeni kullanıcıya başlangıç proje alanı ve bütçe kalemleri tanımlanır',
-              'Kurumsal onay rolleri güvenlik nedeniyle ayrı tutulur',
-            ].map((item) => (
-              <div key={item} className="rounded-[24px] border border-white/15 bg-white/10 p-5">
-                <p className="leading-7">{item}</p>
-              </div>
-            ))}
           </div>
         </div>
 
@@ -195,9 +184,7 @@ export const RegisterPage = () => {
               {isLoading ? 'Kayıt oluşturuluyor...' : 'Kaydı tamamla'}
             </button>
 
-            <div className="mt-6 rounded-2xl bg-mist p-4 text-sm text-slate">
-              Hesabınız oluştuktan sonra sistem size otomatik bir başlangıç proje alanı tanımlar.
-            </div>
+
 
             <p className="mt-5 text-center text-sm text-slate">
               Zaten hesabınız var mı?{' '}

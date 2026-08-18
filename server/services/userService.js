@@ -17,9 +17,11 @@ const hasStrongPassword = (password) =>
   password.length >= 8;
 
 const getUnreadNotificationsCount = (userId) =>
-  db
-    .prepare('SELECT COUNT(*) AS count FROM notifications WHERE user_id = ? AND is_read = 0')
-    .get(userId).count;
+  Number(
+    db
+      .prepare('SELECT COUNT(*) AS count FROM notifications WHERE user_id = ? AND is_read = 0')
+      .get(userId).count,
+  );
 
 export const serializeUser = (user) => ({
   id: user.id,

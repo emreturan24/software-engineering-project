@@ -258,9 +258,7 @@ export const PurchaseRequestForm = ({
             {initialRequest ? 'Talebi güncelle' : 'Yeni talep formu'}
           </h1>
           <p className="mt-3 max-w-3xl text-sm leading-6 text-slate">
-            Talep oluştururken önce projeyi, ardından o projeye bağlı bütçe kalemini seçin. Sistem,
-            seçilen bütçe kalemine uygun katalog girdilerini ve gerekli belge listesini otomatik
-            getirir.
+            Talep oluşturmak için projeyi ve bütçe kalemini seçerek gerekli bilgileri doldurun.
           </p>
         </div>
 
@@ -545,9 +543,9 @@ export const PurchaseRequestForm = ({
               <p className="mt-2 text-sm leading-6">
                 {selectedBudgetLine
                   ? exceedsBudget
-                    ? 'İstemci tarafı ön kontrol bu tutarın seçilen bütçe kalemini aştığını gösteriyor. Nihai karar backend doğrulamasıyla verilir.'
-                    : 'Mevcut tutar seçilen bütçe kaleminin kullanılabilir bakiyesi içinde görünüyor.'
-                  : 'Bütçe kalemi seçildiğinde anlık uygunluk değerlendirmesi burada gösterilir.'}
+                    ? 'Girilen tutar seçilen bütçe kaleminin kullanılabilir bakiyesini aşmaktadır.'
+                    : 'Talep tutarı seçilen bütçe kaleminin bakiyesi dahilindedir.'
+                  : 'Lütfen bütçe kalemi seçiniz.'}
               </p>
             </div>
           </div>

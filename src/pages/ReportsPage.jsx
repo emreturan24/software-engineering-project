@@ -44,7 +44,6 @@ export const ReportsPage = () => {
       <DashboardHeader
         eyebrow="Raporlama"
         title="Grafik ve tablo odaklı özet ekran"
-        description="Bütçe ve talep istatistikleri canlı veriden beslenir."
       />
       <div className="grid gap-6 xl:grid-cols-[1.35fr_0.95fr]">
         <BudgetStatusChart data={summary.budgetChart} />
@@ -52,7 +51,6 @@ export const ReportsPage = () => {
       </div>
       <SectionCard
         title="Durum özeti"
-        description="Karar yükü ve dağılımını ekip içinde hızlı okumak için hazırlanmış tamamlayıcı özet."
       >
         <div className="grid gap-4 md:grid-cols-3">
           {summary.statusChart.map((item) => (

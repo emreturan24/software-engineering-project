@@ -8,16 +8,17 @@ const serializeNotification = (item) => ({
   id: item.id,
   title: item.title,
   message: item.message,
+  type: item.type || 'info',
   link: item.link,
   isRead: Boolean(item.is_read),
   createdAt: item.created_at,
 });
 
-export const createNotification = ({ userId, title, message, link = null }) => {
+export const createNotification = ({ userId, title, message, type = 'info', link = null }) => {
   db.prepare(
-    `INSERT INTO notifications (id, user_id, title, message, link, is_read, created_at)
-     VALUES (?, ?, ?, ?, ?, 0, ?)`,
-  ).run(randomUUID(), userId, title, message, link, nowIso());
+    `INSERT INTO notifications (id, user_id, title, message, type, link, is_read, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, 0, ?)`,
+  ).run(randomUUID(), userId, title, message, type, link, nowIso());
 };
 
 export const listNotificationsForUser = (userId) => {
@@ -31,9 +32,11 @@ export const listNotificationsForUser = (userId) => {
     .all(userId)
     .map(serializeNotification);
 
-  const unreadCount = db
-    .prepare('SELECT COUNT(*) AS count FROM notifications WHERE user_id = ? AND is_read = 0')
-    .get(userId).count;
+  const unreadCount = Number(
+    db
+      .prepare('SELECT COUNT(*) AS count FROM notifications WHERE user_id = ? AND is_read = 0')
+      .get(userId).count,
+  );
 
   return { items, unreadCount };
 };

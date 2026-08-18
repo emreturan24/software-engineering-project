@@ -279,21 +279,24 @@ const removeFileIfExists = (filePath) => {
   }
 };
 
-const buildRequestPayload = ({ input, currentRequest, file, budgetLine }) => {
-  const quantity = Number(input.quantity);
-  const unitPrice = Number(input.unitPrice);
-  const totalAmount = Number((quantity * unitPrice).toFixed(2));
-
+/**
+ * Validates request input data against business rules and data integrity.
+ * Demonstrates Clean Code (Single Responsibility Principle).
+ */
+const validateRequestInput = ({ input, budgetLine, catalogItem, procurementMethod, priority }) => {
   ensure(input.projectId, 400, 'Proje seçimi zorunludur.');
   ensure(input.budgetLineId, 400, 'Bütçe kalemi seçimi zorunludur.');
   ensure(input.catalogItemId, 400, 'Talep kalemi seçimi zorunludur.');
   ensure(input.procurementMethodId, 400, 'Satın alma yöntemi seçimi zorunludur.');
   ensure(input.priorityId, 400, 'Öncelik seçimi zorunludur.');
   ensure(input.justification?.trim(), 400, 'Gerekçe zorunludur.');
+
+  const quantity = Number(input.quantity);
+  const unitPrice = Number(input.unitPrice);
+
   ensure(Number.isInteger(quantity) && quantity > 0, 400, 'Miktar pozitif tam sayı olmalıdır.');
   ensure(Number.isFinite(unitPrice) && unitPrice > 0, 400, 'Birim fiyat sıfırdan büyük olmalıdır.');
 
-  const catalogItem = getCatalogItemById(input.catalogItemId);
   ensure(catalogItem, 404, 'Seçilen talep kalemi bulunamadı.');
   ensure(
     catalogItem.budget_category_id === budgetLine.budget_category_id,
@@ -301,12 +304,26 @@ const buildRequestPayload = ({ input, currentRequest, file, budgetLine }) => {
     'Seçilen talep kalemi, seçtiğiniz bütçe kalemiyle uyumlu değil.',
   );
 
-  const procurementMethod = getProcurementMethodById(input.procurementMethodId);
   ensure(procurementMethod, 404, 'Satın alma yöntemi bulunamadı.');
-
-  const priority = getPriorityById(input.priorityId);
   ensure(priority, 404, 'Öncelik bilgisi bulunamadı.');
 
+  return { quantity, unitPrice };
+};
+
+const buildRequestPayload = ({ input, currentRequest, file, budgetLine }) => {
+  const catalogItem = getCatalogItemById(input.catalogItemId);
+  const procurementMethod = getProcurementMethodById(input.procurementMethodId);
+  const priority = getPriorityById(input.priorityId);
+
+  const { quantity, unitPrice } = validateRequestInput({
+    input,
+    budgetLine,
+    catalogItem,
+    procurementMethod,
+    priority,
+  });
+
+  const totalAmount = Number((quantity * unitPrice).toFixed(2));
   return {
     projectId: input.projectId,
     budgetLineId: input.budgetLineId,

@@ -13,7 +13,6 @@ export const ResearcherDashboardPage = ({ summary, projects, requests }) => (
     <DashboardHeader
       eyebrow="Araştırmacı paneli"
       title="Proje bütçelerini izleyin, talep oluşturun"
-      description="Ana dashboard; kalan bütçeyi, kritik kalemleri ve son talep hareketlerini tek ekranda toplar."
       actions={
         <Link
           to="/requests/new"
@@ -38,7 +37,6 @@ export const ResearcherDashboardPage = ({ summary, projects, requests }) => (
     <div className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
       <SectionCard
         title="Projelerim"
-        description="Fon kaynağı, bakiye ve risk sinyalini aynı kartta gösteren responsive kart listesi."
       >
         {projects.length ? (
           <div className="grid gap-4 lg:grid-cols-2">
@@ -55,7 +53,6 @@ export const ResearcherDashboardPage = ({ summary, projects, requests }) => (
 
       <SectionCard
         title="Son talepler"
-        description="Araştırmacının son hareketleri ve revizyon yorumları."
       >
         {requests.length ? (
           <div className="space-y-4">

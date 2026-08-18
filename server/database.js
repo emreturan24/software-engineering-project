@@ -164,6 +164,7 @@ const schemaStatements = [
     user_id TEXT NOT NULL,
     title TEXT NOT NULL,
     message TEXT NOT NULL,
+    type TEXT NOT NULL DEFAULT 'info',
     link TEXT,
     is_read INTEGER NOT NULL DEFAULT 0,
     created_at TEXT NOT NULL,
@@ -880,8 +881,8 @@ const seedNotifications = () => {
 
   const timestamp = nowIso();
   const insertNotification = db.prepare(
-    `INSERT INTO notifications (id, user_id, title, message, link, is_read, created_at)
-     VALUES (@id, @user_id, @title, @message, @link, @is_read, @created_at)`,
+    `INSERT INTO notifications (id, user_id, title, message, type, link, is_read, created_at)
+     VALUES (@id, @user_id, @title, @message, @type, @link, @is_read, @created_at)`,
   );
 
   [
@@ -890,6 +891,7 @@ const seedNotifications = () => {
       user_id: 'usr_admin_001',
       title: 'Yönetim paneli hazır',
       message: 'Kullanıcı hesapları, proje atama, bütçe güncelleme ve onay kurallarını yönetebilirsiniz.',
+      type: 'success',
       link: '/dashboard',
       is_read: 0,
       created_at: timestamp,
@@ -899,6 +901,7 @@ const seedNotifications = () => {
       user_id: 'usr_researcher_001',
       title: 'Hoş geldiniz',
       message: 'İlk taleplerinizi oluşturabilir ve bütçe durumunuzu takip edebilirsiniz.',
+      type: 'info',
       link: '/dashboard',
       is_read: 0,
       created_at: timestamp,
@@ -908,6 +911,7 @@ const seedNotifications = () => {
       user_id: 'usr_finance_001',
       title: 'Bekleyen talep var',
       message: 'Karar bekleyen talepler incelemenizi bekliyor.',
+      type: 'warning',
       link: '/approvals',
       is_read: 0,
       created_at: timestamp,
@@ -917,6 +921,7 @@ const seedNotifications = () => {
       user_id: 'usr_dean_001',
       title: 'Karar bekleyen onay',
       message: 'Yüksek tutarlı talepler için yeni kararlar sizi bekliyor.',
+      type: 'danger',
       link: '/approvals',
       is_read: 0,
       created_at: timestamp,

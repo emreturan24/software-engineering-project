@@ -55,12 +55,6 @@ export const Sidebar = ({ isOpen, onClose }) => {
       >
         <div>
           <p className="text-xs uppercase tracking-[0.28em] text-tide">ABDAYS</p>
-          <h1 className="mt-2 font-display text-2xl font-semibold text-ink">
-            Akademik bütçe yönetimi
-          </h1>
-          <p className="mt-3 text-sm leading-6 text-slate">
-            Talep takibi, bütçe görünürlüğü ve onay yönetimini tek akışta birleştirir.
-          </p>
         </div>
 
         <nav className="mt-10 space-y-2">
@@ -83,9 +77,7 @@ export const Sidebar = ({ isOpen, onClose }) => {
           ))}
         </nav>
 
-        <div className="mt-auto rounded-[24px] bg-gradient-to-br from-sand to-white p-5 text-sm text-ink">
-          Taleplerin durumu, bütçe kullanılabilirliği ve karar geçmişi burada tek yerden izlenir.
-        </div>
+
       </aside>
     </>
   );

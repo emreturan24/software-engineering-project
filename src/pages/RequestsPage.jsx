@@ -36,11 +36,9 @@ export const RequestsPage = () => {
       <DashboardHeader
         eyebrow="Talep takibi"
         title="Taslak, revizyon ve sonuçlanan talepleri yönetin"
-        description="Araştırmacı burada taleplerini izler, revizyon dönen kayıtları düzenler ve taslaklarını sürdürebilir."
       />
       <SectionCard
         title="Talep listesi"
-        description="Revizyon veya taslak durumundaki kayıtlar yeniden düzenlenebilir."
       >
         {error ? (
           <div className="rounded-2xl bg-danger/10 p-5 text-sm text-danger">{error}</div>

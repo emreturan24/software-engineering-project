@@ -65,7 +65,6 @@ export const AdminDashboardPage = () => {
       <DashboardHeader
         eyebrow="Sistem yöneticisi paneli"
         title="Kullanıcı, proje ve onay süreçlerini merkezi olarak yönetin"
-        description="Hesap oluşturma, rol değişikliği, proje atama, bütçe güncelleme ve onay kuralı tanımlama işlemlerini buradan gerçekleştirin."
       />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
@@ -76,7 +75,6 @@ export const AdminDashboardPage = () => {
 
       <SectionCard
         title="Hızlı işlemler"
-        description="Yönetim modüllerine doğrudan erişin."
       >
         <div className="grid gap-4 md:grid-cols-3">
           {quickActions.map((action) => (

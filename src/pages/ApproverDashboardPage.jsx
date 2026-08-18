@@ -19,7 +19,6 @@ export const ApproverDashboardPage = ({ summary, requests }) => {
             ? 'Yüksek tutarlı talepleri hızlı değerlendirin'
             : 'Onay kuyruğunu operasyonel olarak yönetin'
         }
-        description="Karar vermeyi hızlandıran KPI kartları, bütçe dağılımı ve karar tablosu aynı yerleşim içinde sunulur."
         actions={
           <Link
             to="/approvals"
@@ -39,7 +38,6 @@ export const ApproverDashboardPage = ({ summary, requests }) => {
       <div className="grid gap-6 xl:grid-cols-[1.35fr_0.95fr]">
         <SectionCard
           title="Onay kuyruğu"
-          description="Bekleyen, revizyona dönen ve SLA riski olan talepler tablo görünümünde."
         >
           {requests.length ? (
             <ApprovalQueueTable items={requests} />
